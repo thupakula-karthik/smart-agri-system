@@ -1,31 +1,62 @@
-# 🌾 Smart Agri System – IoT-Based Smart Agriculture
+<div align="center">
 
-A smart agriculture project combining IoT sensor monitoring, automated irrigation control and AI-assisted crop analysis to support data-driven farming.
+# 🌱 Smart Agri System
+### IoT MONITORING • AI-ASSISTED CROP INSIGHTS • SMART IRRIGATION
 
-## ✨ Features
+**An agriculture technology prototype combining connected sensors, crop analysis and irrigation control.**
 
-- **Crop Disease Analysis:** Upload crop images for AI-assisted plant health analysis.
-- **Environmental Monitoring:** Monitor temperature and humidity.
-- **Soil Monitoring:** Collect soil-related sensor readings.
-- **IoT Telemetry:** Receive and process sensor information.
-- **Smart Irrigation:** Monitor pump status and support automatic or manual pump control.
-- **Weather and Safety Monitoring:** Track environmental conditions and sensor alerts.
-- **Dashboard:** View collected agriculture data through a web interface.
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org/)
+[![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![IoT](https://img.shields.io/badge/IoT-Smart_Agriculture-16A34A?style=for-the-badge)](#)
 
-## 🛠️ Technology Stack
+</div>
+
+---
+
+## 🎬 The idea
+
+Agriculture depends on timely observations of crop and environmental conditions. This project explores how IoT sensing, AI-assisted image analysis and irrigation controls can work together to support more informed farm monitoring.
+
+## ✨ System capabilities
+
+- 🌡️ **Environmental monitoring:** Collect temperature and humidity information.
+- 🌱 **Soil monitoring:** Gather soil-related sensor readings.
+- 🩺 **Crop image analysis:** Request AI-assisted crop health suggestions.
+- 💧 **Smart irrigation:** Monitor pump status and support automatic or manual control.
+- 📡 **IoT telemetry:** Receive sensor information for application use.
+- 📊 **Web dashboard:** View agriculture-related information in one interface.
+- ☀️ **Solar connection concept:** Include solar power as part of the smart agriculture system design.
+
+## 🧭 Operational workflow
+
+```mermaid
+flowchart TD
+    S["Field Sensors"] --> MCU["IoT Controller"]
+    SOL["Solar Power System"] --> P["Power Management"]
+    P --> MCU
+    MCU --> DATA["Sensor Readings"]
+    DATA --> APP["Flask Application"]
+    IMG["Crop Image"] --> AI["AI Crop Analysis Service"]
+    AI --> APP
+    APP --> DASH["Web Dashboard"]
+    APP --> CTRL["Irrigation Control Logic"]
+    CTRL --> PUMP["Pump / Relay"]
+```
+
+## 🏗️ Software overview
 
 | Component | Technology |
 |---|---|
 | Backend | Python, Flask |
 | Database | SQLite |
-| Image Processing | Pillow |
-| AI Integration | Google Gemini API |
-| HTTP Requests | Requests |
+| AI integration | Google Gemini API |
+| Image handling | Pillow |
+| HTTP communication | Requests |
 | Server | Gunicorn |
 | Frontend | HTML, CSS, JavaScript |
-| Hardware | IoT sensors and irrigation control components |
+| Hardware concept | Sensors, controller and irrigation components |
 
-## 🏗️ Project Structure
+## 🗂️ Repository structure
 
 ```text
 smart-agri-system/
@@ -36,78 +67,60 @@ smart-agri-system/
 └── README.md
 ```
 
-## ⚙️ Getting Started
+## 🚀 Run locally
 
-### Prerequisites
-
-- Python 3.10+
-- pip
-
-### 1. Clone the repository
+**Requirements:** Python 3.10+ and pip.
 
 ```bash
 git clone https://github.com/thupakula-karthik/smart-agri-system.git
 cd smart-agri-system
-```
-
-### 2. Create a virtual environment
-
-```bash
 python -m venv .venv
 ```
 
 Activate on Windows:
 
-```bash
+```cmd
 .venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+Set required configuration in your environment (do not commit secrets):
 
-Set a strong secret key and the required AI API key:
-
-```env
-SECRET_KEY=replace_with_a_secure_random_value
-GEMINI_API_KEY=your_gemini_api_key
+```text
+SECRET_KEY=use_a_secure_random_value
+GEMINI_API_KEY=your_api_key
 DB_PATH=agri.db
 ```
 
-Do not commit your `.env` file.
-
-### 5. Run the application
+Run:
 
 ```bash
 python app.py
 ```
 
-Open `http://127.0.0.1:5000` in your browser.
+Open `http://127.0.0.1:5000`.
 
-## 🔐 Security Notes
+## 🔐 Safety and security
 
-- Use a unique, randomly generated Flask secret key.
-- Never expose admin passwords, security PINs or API keys in source code.
-- Replace any previously exposed credentials.
-- Keep databases containing personal information out of public repositories.
-- Use secure authentication and access controls before real-world deployment.
-
-## 🎯 Project Goal
-
-To combine IoT monitoring, intelligent crop analysis and irrigation automation into a practical smart agriculture solution.
+- Use a unique, strong Flask secret key.
+- Keep API keys and passwords out of source control.
+- Do not publish databases containing personal information.
+- Validate sensor inputs and protect control endpoints before deployment.
+- Have electrical and pump-control wiring reviewed by a qualified person.
 
 ## 👨‍💻 Developer
 
-**Thupakula Karthik**
-
-- GitHub: https://github.com/thupakula-karthik
-- LinkedIn: https://www.linkedin.com/in/karthikkucet/
-- Portfolio: https://thupakulakarthik.netlify.app/
+**Thupakula Karthik** · [GitHub](https://github.com/thupakula-karthik) · [LinkedIn](https://www.linkedin.com/in/karthikkucet/)
 
 ---
 
-*Smart Agriculture through IoT and AI.*
+<div align="center">
+
+**Connecting agriculture with practical IoT ideas.** 🌾
+
+</div>
